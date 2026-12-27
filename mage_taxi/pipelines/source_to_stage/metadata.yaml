@@ -1,0 +1,60 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - export_to_stage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_trip_month
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_trip_month
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_to_stage
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_trip_month
+  uuid: export_to_stage
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2026-11-12 00:00:00.000000+00:00'
+data_integration: null
+description: 'Source -> Staging: nạp 1 tệp tháng yellow_tripdata (tháng = LSET của fact_trip hoặc biến month) vào Taxi_Stage.dbo.stg_trip; nạp lại Taxi Zone Lookup/Boundary'
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: source_to_stage
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- staging
+type: python
+uuid: source_to_stage
+variables:
+  month: ""
+variables_dir: /home/src/mage_data/mage_taxi
+widgets: []

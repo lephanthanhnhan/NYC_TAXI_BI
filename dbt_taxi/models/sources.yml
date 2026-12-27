@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: stage
+    description: Vùng Stage – giữ nguyên giá trị nguồn, nạp bởi pipeline source_to_stage (DF01, DF02)
+    database: Taxi_Stage
+    schema: dbo
+    tables:
+      - name: stg_trip
+        description: 1 tệp tháng yellow_tripdata (19 cột nguồn + 4 cột kiểm toán)
+      - name: stg_zone
+        description: Taxi Zone Lookup (265 dòng)
+      - name: stg_zone_boundary
+        description: Bảng thuộc tính DBF của Taxi Zone Boundary (263 dòng)

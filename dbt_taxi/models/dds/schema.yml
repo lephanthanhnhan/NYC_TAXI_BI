@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: DF04 – 733 ngày (31/12/2022 – 01/01/2025) + Unknown (-1)
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_hour
+    description: DF05 – 24 giờ + Unknown
+    columns:
+      - name: hour_key
+        tests: [unique, not_null]
+  - name: dim_location
+    description: DF06 – SCD2 (borough, service_zone) + SCD1
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+  - name: dim_vendor
+    description: DF07 – SCD1
+    columns:
+      - name: vendor_key
+        tests: [unique, not_null]
+      - name: vendor_id
+        tests: [unique]
+  - name: dim_rate_code
+    description: DF08 – SCD1; 99 và Thiếu mã (-1) là hai thành viên khác nhau
+    columns:
+      - name: rate_code_key
+        tests: [unique, not_null]
+      - name: rate_code_id
+        tests: [unique]
+  - name: dim_payment_type
+    description: DF09 – SCD1
+    columns:
+      - name: payment_type_key
+        tests: [unique, not_null]
+      - name: payment_type_id
+        tests: [unique]
+  - name: dim_passenger
+    description: DF10 – 0 – 9 khách + Thiếu (-1)
+    columns:
+      - name: passenger_key
+        tests: [unique, not_null]
+  - name: dim_distance_band
+    description: DF11 – 7 nhóm quãng đường + Unknown
+    columns:
+      - name: distance_band_key
+        tests: [unique, not_null]
+
+  - name: fact_trip
+    description: DF12 – 1 dòng = 1 bản ghi chuyến nguồn; insert-only theo tệp tháng
+    columns:
+      # chỉ kiểm tra tệp đang nạp; toàn vẹn tham chiếu và tính duy nhất của toàn bảng do PK / UNIQUE / FK trong CSDL bảo đảm
+      - name: trip_key
+        tests:
+          - not_null: {config: {where: "source_file = '{{ var('batch_file') }}'"}}
+      - name: pu_location_key
+        tests:
+          - not_null: {config: {where: "source_file = '{{ var('batch_file') }}'"}}
+      - name: total_amount
+        tests:
+          - not_null: {config: {where: "source_file = '{{ var('batch_file') }}'"}}
+
+  - name: fact_zone_hourly
+    description: DF13 – Periodic Snapshot khu vực × ngày × giờ

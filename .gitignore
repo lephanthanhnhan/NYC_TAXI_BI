@@ -1,0 +1,15 @@
+# Bí mật và môi trường
+.env
+.venv/
+# Dữ liệu tải về (chỉ giữ file hướng dẫn)
+data/raw/*
+!data/raw/DAT_DU_LIEU_O_DAY.txt
+mage_data/
+# Tệp sinh ra
+dbt_taxi/target/
+dbt_taxi/logs/
+dbt_taxi/dbt_packages/
+Giai_doan_2/_duckdb_tmp/
+__pycache__/
+*.pyc
+~$*

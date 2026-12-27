@@ -1,0 +1,48 @@
+# Project dbt: Stage -> DDS cho NYC Yellow Taxi (báo cáo Giai đoạn 2, mục 3 – 5). Chạy bởi pipeline Mage.ai stage_to_dds.
+name: taxi_dw
+version: '1.0'
+config-version: 2
+profile: taxi
+
+model-paths: [models]
+seed-paths: [seeds]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+test-paths: [tests]
+target-path: target
+clean-targets: [target, dbt_packages, logs]
+
+# Khóa chính / khóa ngoại của lược đồ (macros/star_constraints.sql): chỉ tạo khi chưa có.
+# Bảng chiều được nạp bằng MERGE (không xóa dòng) nên khóa ngoại giữ nguyên qua các lần chạy.
+on-run-end:
+  - "{{ add_star_constraints() }}"
+
+vars:
+  etl_run_id: -1          # Mage.ai truyền run_id thật
+  batch_file: ''          # tháng của tệp đang nạp, vd 2023-01
+
+models:
+  taxi_dw:
+    clean:                # data firewall – nằm ở CSDL Stage
+      +database: Taxi_Stage
+      +schema: dbo
+      +materialized: table
+    dds:                  # lược đồ chòm sao
+      +database: Taxi_DDS
+      +schema: dbo
+      +as_columnstore: false
+
+seeds:
+  taxi_dw:
+    +database: Taxi_DDS
+    +schema: seed
+    payment_type:
+      # Nhóm thanh toán có chữ tiếng Việt: varchar mặc định làm mất dấu (Thẻ tín dụng -> Th? t?n d?ng)
+      +column_types:
+        payment_type_name: nvarchar(30)
+        payment_group: nvarchar(30)
+
+snapshots:
+  taxi_dw:
+    +target_database: Taxi_DDS
+    +target_schema: snap

@@ -1,0 +1,8 @@
+payment_type_id,payment_type_name,payment_group,is_tip_recorded
+0,Flex Fare trip,Flex Fare,0
+1,Credit card,Thẻ tín dụng,1
+2,Cash,Tiền mặt,0
+3,No charge,Không thu tiền,0
+4,Dispute,Tranh chấp,0
+5,Unknown,Không xác định,0
+6,Voided trip,Chuyến bị hủy,0

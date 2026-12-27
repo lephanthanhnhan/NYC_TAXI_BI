@@ -1,0 +1,13 @@
+Đặt các tệp dữ liệu NYC TLC vào đúng thư mục này (data/raw/). Pipeline Mage đọc tệp từ /home/src/data/raw.
+
+Cần có:
+  yellow_tripdata_2023-01.parquet ... yellow_tripdata_2024-12.parquet   (24 tệp)
+  taxi_zone_lookup.csv
+  taxi_zones.zip
+
+Tải trực tiếp:
+  https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2023-01.parquet   (đổi năm – tháng cho các tệp khác)
+  https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+  https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
+
+Chạy thử nhanh: chỉ cần 2 tệp 2023-01, 2023-02 và 2 tệp zone.

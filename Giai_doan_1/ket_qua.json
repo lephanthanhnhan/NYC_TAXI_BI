@@ -1,0 +1,420 @@
+{
+ "rows": 79479946,
+ "nulls": {
+  "VendorID": 0,
+  "tpep_pickup_datetime": 0,
+  "tpep_dropoff_datetime": 0,
+  "passenger_count": 5400588,
+  "trip_distance": 0,
+  "RatecodeID": 5400588,
+  "store_and_fwd_flag": 5400588,
+  "PULocationID": 0,
+  "DOLocationID": 0,
+  "payment_type": 0,
+  "fare_amount": 0,
+  "extra": 0,
+  "mta_tax": 0,
+  "tip_amount": 0,
+  "tolls_amount": 0,
+  "improvement_surcharge": 0,
+  "total_amount": 0,
+  "congestion_surcharge": 5400588,
+  "airport_fee": 5400588
+ },
+ "num": {
+  "passenger_count": {
+   "min": 0.0,
+   "max": 9.0,
+   "sum": 100167080.0,
+   "cnt": 74079358,
+   "neg": 0,
+   "zero": 984359,
+   "mean": 1.3521591264330342
+  },
+  "trip_distance": {
+   "min": 0.0,
+   "max": 398608.62,
+   "sum": 361513129.65999997,
+   "cnt": 79479946,
+   "neg": 0,
+   "zero": 1549762,
+   "mean": 4.548482326095188
+  },
+  "fare_amount": {
+   "min": -2261.2,
+   "max": 386983.63,
+   "sum": 1541180984.3099995,
+   "cnt": 79479946,
+   "neg": 1112674,
+   "zero": 30113,
+   "mean": 19.390815694691078
+  },
+  "extra": {
+   "min": -39.17,
+   "max": 10002.5,
+   "sum": 116672181.47999999,
+   "cnt": 79479946,
+   "neg": 495322,
+   "zero": 34273369,
+   "mean": 1.467944901220743
+  },
+  "mta_tax": {
+   "min": -0.5,
+   "max": 53.16,
+   "sum": 38356386.059999995,
+   "cnt": 79479946,
+   "neg": 948954,
+   "zero": 871860,
+   "mean": 0.4825919994963257
+  },
+  "tip_amount": {
+   "min": -411.0,
+   "max": 4174.0,
+   "sum": 271123442.46000004,
+   "cnt": 79479946,
+   "neg": 3119,
+   "zero": 20892793,
+   "mean": 3.411218251960061
+  },
+  "tolls_amount": {
+   "min": -140.63,
+   "max": 1702.88,
+   "sum": 45710818.11,
+   "cnt": 79479946,
+   "neg": 74036,
+   "zero": 73219620,
+   "mean": 0.5751239200640624
+  },
+  "improvement_surcharge": {
+   "min": -1.0,
+   "max": 2.0,
+   "sum": 77169069.8,
+   "cnt": 79479946,
+   "neg": 982785,
+   "zero": 324859,
+   "mean": 0.970925040638553
+  },
+  "total_amount": {
+   "min": -2265.45,
+   "max": 386987.63,
+   "sum": 2236252537.6099997,
+   "cnt": 79479946,
+   "neg": 986227,
+   "zero": 11061,
+   "mean": 28.136060102632676
+  },
+  "congestion_surcharge": {
+   "min": -2.5,
+   "max": 2.75,
+   "sum": 166557092.51999998,
+   "cnt": 74079358,
+   "neg": 798797,
+   "zero": 5858899,
+   "mean": 2.2483603667299596
+  },
+  "airport_fee": {
+   "min": -1.75,
+   "max": 1.75,
+   "sum": 10633344.45,
+   "cnt": 74079358,
+   "neg": 149546,
+   "zero": 67478693,
+   "mean": 0.14353991094253274
+  }
+ },
+ "codes": {
+  "VendorID": {
+   "2": 59715347,
+   "1": 19753632,
+   "6": 10737,
+   "7": 230
+  },
+  "RatecodeID": {
+   "1": 69542517,
+   "2": 2880597,
+   "NULL": 5400588,
+   "5": 539111,
+   "99": 680454,
+   "3": 257455,
+   "4": 179087,
+   "6": 137
+  },
+  "payment_type": {
+   "1": 60309091,
+   "2": 11945147,
+   "0": 5400588,
+   "4": 1292509,
+   "3": 532605,
+   "5": 6
+  },
+  "store_and_fwd_flag": {
+   "N": 73680742,
+   "NULL": 5400588,
+   "Y": 398616
+  },
+  "passenger_count": {
+   "1": 56456162,
+   "2": 11019879,
+   "3": 2676766,
+   "NULL": 5400588,
+   "4": 1604886,
+   "0": 984359,
+   "5": 803846,
+   "6": 532767,
+   "8": 453,
+   "7": 149,
+   "9": 91
+  }
+ },
+ "rules": {
+  "pickup_ngoai_2023_2024": 144,
+  "pickup_khac_thang_cua_file": 1150,
+  "dropoff_truoc_pickup": 4050,
+  "thoi_luong_bang_0": 25029,
+  "thoi_luong_tren_24h": 442,
+  "trip_distance_bang_0": 1549762,
+  "trip_distance_am": 0,
+  "trip_distance_tren_100_dam": 2917,
+  "fare_amount_am": 1112674,
+  "fare_amount_bang_0": 30113,
+  "total_amount_am": 986227,
+  "tip_amount_am": 3119,
+  "passenger_count_bang_0": 984359,
+  "passenger_count_null": 5400588,
+  "RatecodeID_ngoai_danh_muc": 0,
+  "payment_type_ngoai_danh_muc": 0,
+  "VendorID_ngoai_danh_muc": 0,
+  "PU_264_265": 533418,
+  "DO_264_265": 922386,
+  "PU_bang_DO": 4233051
+ },
+ "dups": 6,
+ "pu_boro": {
+  "Manhattan": 70208282,
+  "Queens": 7648677,
+  "Unknown": 478929,
+  "Brooklyn": 881586,
+  "Bronx": 192554,
+  "N/A": 54489,
+  "EWR": 11047,
+  "Staten Island": 4382
+ },
+ "do_boro": {
+  "Manhattan": 70404293,
+  "Queens": 4246960,
+  "Brooklyn": 3168432,
+  "Unknown": 573092,
+  "Bronx": 487045,
+  "N/A": 349294,
+  "EWR": 229577,
+  "Staten Island": 21253
+ },
+ "by_month": {
+  "2023-01": 3066726,
+  "2022-12": 25,
+  "2022-10": 11,
+  "2023-02": 2914003,
+  "2008-12": 33,
+  "2023-03": 3403660,
+  "2009-01": 33,
+  "2023-04": 3288248,
+  "2003-01": 6,
+  "2001-01": 6,
+  "2002-12": 22,
+  "2014-11": 1,
+  "2023-05": 3513664,
+  "2023-06": 3307259,
+  "2023-07": 2907093,
+  "2023-08": 2824201,
+  "2023-09": 2846741,
+  "2023-10": 3522269,
+  "2023-11": 3339731,
+  "2023-12": 3376537,
+  "2024-01": 2964623,
+  "2024-02": 3007533,
+  "2024-03": 3582611,
+  "2024-04": 3514295,
+  "2024-05": 3723843,
+  "2024-06": 3539170,
+  "2024-07": 3076876,
+  "2026-06": 2,
+  "2024-08": 2979192,
+  "2024-09": 3633025,
+  "2024-10": 3833780,
+  "2024-11": 3646372,
+  "2024-12": 3668350,
+  "2025-03": 2,
+  "2025-01": 2,
+  "2025-02": 1
+ },
+ "files": [
+  {
+   "file": "2023-01",
+   "rows": 3066766,
+   "dups": 0,
+   "pickup_khac_thang": 48,
+   "passenger_null": 71743
+  },
+  {
+   "file": "2023-02",
+   "rows": 2913955,
+   "dups": 0,
+   "pickup_khac_thang": 55,
+   "passenger_null": 76817
+  },
+  {
+   "file": "2023-03",
+   "rows": 3403766,
+   "dups": 0,
+   "pickup_khac_thang": 189,
+   "passenger_null": 87619
+  },
+  {
+   "file": "2023-04",
+   "rows": 3288250,
+   "dups": 0,
+   "pickup_khac_thang": 95,
+   "passenger_null": 90690
+  },
+  {
+   "file": "2023-05",
+   "rows": 3513649,
+   "dups": 0,
+   "pickup_khac_thang": 50,
+   "passenger_null": 101796
+  },
+  {
+   "file": "2023-06",
+   "rows": 3307234,
+   "dups": 0,
+   "pickup_khac_thang": 41,
+   "passenger_null": 99887
+  },
+  {
+   "file": "2023-07",
+   "rows": 2907108,
+   "dups": 0,
+   "pickup_khac_thang": 59,
+   "passenger_null": 85086
+  },
+  {
+   "file": "2023-08",
+   "rows": 2824209,
+   "dups": 0,
+   "pickup_khac_thang": 34,
+   "passenger_null": 87886
+  },
+  {
+   "file": "2023-09",
+   "rows": 2846722,
+   "dups": 0,
+   "pickup_khac_thang": 32,
+   "passenger_null": 140225
+  },
+  {
+   "file": "2023-10",
+   "rows": 3522285,
+   "dups": 0,
+   "pickup_khac_thang": 53,
+   "passenger_null": 154929
+  },
+  {
+   "file": "2023-11",
+   "rows": 3339715,
+   "dups": 2,
+   "pickup_khac_thang": 31,
+   "passenger_null": 132675
+  },
+  {
+   "file": "2023-12",
+   "rows": 3376567,
+   "dups": 0,
+   "pickup_khac_thang": 43,
+   "passenger_null": 180003
+  },
+  {
+   "file": "2024-01",
+   "rows": 2964624,
+   "dups": 0,
+   "pickup_khac_thang": 18,
+   "passenger_null": 140162
+  },
+  {
+   "file": "2024-02",
+   "rows": 3007526,
+   "dups": 1,
+   "pickup_khac_thang": 15,
+   "passenger_null": 185610
+  },
+  {
+   "file": "2024-03",
+   "rows": 3582628,
+   "dups": 0,
+   "pickup_khac_thang": 23,
+   "passenger_null": 426190
+  },
+  {
+   "file": "2024-04",
+   "rows": 3514289,
+   "dups": 0,
+   "pickup_khac_thang": 9,
+   "passenger_null": 408576
+  },
+  {
+   "file": "2024-05",
+   "rows": 3723833,
+   "dups": 0,
+   "pickup_khac_thang": 33,
+   "passenger_null": 404666
+  },
+  {
+   "file": "2024-06",
+   "rows": 3539193,
+   "dups": 0,
+   "pickup_khac_thang": 51,
+   "passenger_null": 410781
+  },
+  {
+   "file": "2024-07",
+   "rows": 3076903,
+   "dups": 1,
+   "pickup_khac_thang": 47,
+   "passenger_null": 278989
+  },
+  {
+   "file": "2024-08",
+   "rows": 2979183,
+   "dups": 0,
+   "pickup_khac_thang": 51,
+   "passenger_null": 258667
+  },
+  {
+   "file": "2024-09",
+   "rows": 3633030,
+   "dups": 0,
+   "pickup_khac_thang": 49,
+   "passenger_null": 483731
+  },
+  {
+   "file": "2024-10",
+   "rows": 3833771,
+   "dups": 2,
+   "pickup_khac_thang": 40,
+   "passenger_null": 393895
+  },
+  {
+   "file": "2024-11",
+   "rows": 3646369,
+   "dups": 0,
+   "pickup_khac_thang": 50,
+   "passenger_null": 373674
+  },
+  {
+   "file": "2024-12",
+   "rows": 3668371,
+   "dups": 0,
+   "pickup_khac_thang": 34,
+   "passenger_null": 326291
+  }
+ ]
+}
