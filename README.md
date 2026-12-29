@@ -2,19 +2,34 @@
 
 Kho dữ liệu cho NYC Yellow Taxi Trip Records 2023–2024 (24 tệp PARQUET, 79.479.946 dòng).
 
+**Trạng thái:** đã nạp đủ 24 tháng (2023-01 → 2024-12). Cả 24 tháng đạt 22/22 phép đối soát và 27/27 dbt test.
+
 - Báo cáo tổng hợp: `Report_03.pdf`
   - chương 1 – 4: khảo sát dữ liệu
   - chương 5 – 9: phân tích yêu cầu, KPI, thiết kế DDS, đối soát
-  - chương 10: ETL và metadata
+  - chương 10: kiến trúc tổng thể, ETL và metadata
   - chương 11: Power BI
+
+## Kiến trúc tổng thể
+
+![Kiến trúc tổng thể](tai_lieu/Kien_truc_tong_the.png)
 
 Kiến trúc Single DDS, nạp gia tăng theo từng tệp tháng:
 
 ```
-data/raw/*.parquet ──Mage.ai──▶ Taxi_Stage.stg_trip ──dbt──▶ Taxi_DDS (Galaxy: FACT_TRIP + FACT_ZONE_HOURLY + 8 chiều)
-  package 1: source_to_stage              package 2: stage_to_dds
+data/raw/ ──Mage.ai──▶ Taxi_Stage ──dbt──▶ Taxi_DDS (Galaxy: FACT_TRIP + FACT_ZONE_HOURLY + 8 chiều) ──view bi──▶ Power BI
+  package 1: source_to_stage     package 2: stage_to_dds
                       └────── metadata ETL, chất lượng dữ liệu, kiểm toán: Taxi_DDS.meta ──────┘
 ```
+
+| Lớp | Nơi lưu | Vai trò |
+|---|---|---|
+| Nguồn | `data/raw/` | 24 tệp PARQUET, tệp CSV danh mục khu vực, tệp Shapefile ranh giới khu vực |
+| Stage | `Taxi_Stage` | `stg_trip` chỉ giữ một tệp tháng; `stg_zone`, `stg_zone_boundary` nạp lại toàn bộ mỗi lần chạy |
+| DDS | `Taxi_DDS.dbo` | Lược đồ chòm sao: 2 bảng Fact, 8 bảng chiều |
+| Phân tích | `Taxi_DDS.bi` | View tổng hợp sẵn cho Power BI |
+| Trình bày | `powerbi/` | Mô hình ngữ nghĩa (94 measure) và 6 trang báo cáo |
+| Hỗ trợ | `Taxi_DDS.meta` | LSET/CET, 14 quy tắc chất lượng dữ liệu, nhật ký chạy, đối soát |
 
 ## Cấu trúc thư mục
 
@@ -28,8 +43,9 @@ data/raw/*.parquet ──Mage.ai──▶ Taxi_Stage.stg_trip ──dbt──▶
 | `sql/09_xoa_kho_nap_lai.sql` | Xóa kho và nhật ký để nạp lại từ đầu (giữ danh mục metadata) |
 | `mage_taxi/` | Project Mage.ai: pipeline `source_to_stage`, `stage_to_dds` |
 | `dbt_taxi/` | Project dbt: data firewall, 8 bảng chiều, 2 bảng Fact, snapshot SCD2, test |
-| `powerbi/` | Báo cáo Power BI `Taxi_Nhom03.pbix` (5 trang, đã kèm dữ liệu 18 tháng) |
+| `powerbi/` | Báo cáo Power BI `Taxi_Nhom03.pbix` (6 trang, đã kèm dữ liệu 24 tháng) |
 | `Report_03.pdf` | Báo cáo tổng hợp toàn đồ án |
+| `tai_lieu/` | Hình kiến trúc tổng thể |
 | `data/raw/` | Thư mục trống: đặt các tệp dữ liệu tải về vào đây (xem `data/raw/DAT_DU_LIEU_O_DAY.txt`) |
 | `Giai_doan_1/profile_yellow_taxi.py` | Script khảo sát dữ liệu Giai đoạn 1 → `ket_qua.json` |
 | `Giai_doan_2/thong_ke_thiet_ke_dds.py` | Số liệu dùng trong thiết kế DDS → `ket_qua_gd2.json` |
@@ -67,14 +83,19 @@ Từ lần sau chỉ cần chạy `docker start mage_taxi`. Giao diện web ở 
 Mỗi lần nạp **một tệp tháng**. Pipeline `source_to_stage` tự chọn tháng kế tiếp dựa vào LSET của data flow `fact_trip`.
 
 ```powershell
-docker exec mage_taxi bash -c "cd /home/src && mage run mage_taxi source_to_stage"   # khoảng 2,5 phút
-docker exec mage_taxi bash -c "cd /home/src && mage run mage_taxi stage_to_dds"      # khoảng 4 phút
+docker exec mage_taxi bash -c "cd /home/src && mage run mage_taxi source_to_stage"   # khoảng 2 phút
+docker exec mage_taxi bash -c "cd /home/src && mage run mage_taxi stage_to_dds"      # khoảng 18 phút (tháng đầu tiên khoảng 4 phút)
 
 .\chay_cac_thang.ps1 -SoThang 3     # nạp 3 tháng tiếp theo
-.\chay_cac_thang.ps1                # nạp tất cả các tháng còn lại (khoảng 2,5 giờ cho 24 tháng)
+.\chay_cac_thang.ps1                # nạp tất cả các tháng còn lại (khoảng 8 giờ cho cả 24 tháng)
 ```
 
-Muốn nạp lại một tháng cụ thể thì vào giao diện web, chọn source_to_stage, bấm Run@once và đặt biến `month`, ví dụ `2023-05`. Chạy lại `stage_to_dds` cho tháng đã có trong kho sẽ thêm **0 dòng**.
+Muốn nạp lại một tháng cụ thể thì vào giao diện web, chọn source_to_stage, bấm Run@once và đặt biến `month`, ví dụ `2023-05`. Chạy lại `stage_to_dds` cho tháng đã có trong kho sẽ thêm **0 dòng**: dữ liệu cũ trong FACT_TRIP giữ nguyên.
+
+Hiện kho đã đủ 24 tháng (LSET của `fact_trip` = 2025-01-01):
+
+- Chạy `source_to_stage` mà không truyền `month` sẽ báo lỗi "ngoài phạm vi", vì không còn tháng kế tiếp. Muốn chạy thử thì truyền `month`.
+- Nạp lại một tháng cũ làm LSET lùi về tháng ngay sau tháng đó. Để đưa LSET về 2025-01-01, chạy lại hai pipeline với `month` = `2024-12`.
 
 Sau mỗi lần chạy, mở `sql/04_kiem_tra_dds.sql` trong SSMS và bấm F5 để kiểm tra.
 
@@ -115,7 +136,7 @@ Nguyên tắc chính:
 ## Power BI (`powerbi/`)
 
 1. Trong SSMS, chạy `sql/05_create_bi_views.sql` **một lần**. File tạo schema `bi` trong Taxi_DDS. Các view luôn đọc dữ liệu hiện có, nên khi nạp thêm tháng thì không cần chạy lại.
-2. Mở `powerbi/Taxi_Nhom03.pbix` bằng Power BI Desktop. Tệp đã lưu sẵn dữ liệu 18 tháng nên mở lên là thấy số liệu ngay, không cần kết nối kho. Chỉ cần bấm **Refresh** khi kho có thêm tháng mới (khi được hỏi đăng nhập SQL Server, chọn **Windows**); với 18 tháng, một lần Refresh mất khoảng 15–20 phút trên SQL Server Express (mô hình đặt `CommandTimeout` = 2 giờ nên không bị ngắt giữa chừng).
+2. Mở `powerbi/Taxi_Nhom03.pbix` bằng Power BI Desktop. Tệp đã lưu sẵn dữ liệu 24 tháng nên mở lên là thấy số liệu ngay, không cần kết nối kho. Khi muốn đọc lại từ kho thì bấm **Refresh** (nếu được hỏi đăng nhập SQL Server, chọn **Windows**); với 24 tháng, một lần Refresh mất khoảng 30 phút trên SQL Server Express (mô hình đặt `CommandTimeout` = 2 giờ nên không bị ngắt giữa chừng).
    Nếu SQL Server không phải instance mặc định, sửa tham số `SqlServer` trong Transform data.
 3. Sau mỗi lần nạp thêm tháng, chỉ cần bấm **Refresh**. Tháng mới tự xuất hiện. MoM, YoY và các phép so sánh hai kỳ tự tính theo `month_index`.
 
@@ -131,8 +152,9 @@ Thiết kế:
 
   Mọi bình quân và tỷ lệ (K08 – K12, K21) đều được tính lại ở mức đang xem.
 - **Mỗi trang chỉ dùng một nguồn số liệu**, để mọi bộ lọc trên trang đều tác động đúng.
-  Trang 2 dùng `fact_zone_hourly`: lượt đón theo nơi và giờ đón, lượt trả theo nơi và giờ trả. Các trang còn lại dùng bảng theo tháng.
-- Bản đồ A05a chưa làm, vì `stg_zone_boundary` chỉ có thuộc tính, không có hình học. Trang 2 đã có K17 và K18, cho biết bao phủ bản đồ theo vai trò.
+  Trang 2 dùng `fact_zone_hourly`: lượt đón theo nơi và giờ đón, lượt trả theo nơi và giờ trả. Các trang 1, 3, 4, 5 dùng bảng theo tháng.
+  Ngoại lệ: biểu đồ theo ngày ở trang 1 lấy từ `fact_zone_hourly`; trang 6 dùng cả ba bảng, lọc chung theo khu vực đón và tháng.
+- Phần chưa đủ: A05a chưa có bản đồ, vì `stg_zone_boundary` chỉ có thuộc tính, không có hình học (trang 2 có K18 – mức bao phủ bản đồ). B02 chưa có biểu đồ tổng doanh thu theo giờ.
 
 | Trang | Yêu cầu | Nội dung |
 |---|---|---|
@@ -141,19 +163,17 @@ Thiết kế:
 | Thanh toán & rate code | B03, B05, A01 | Số chuyến theo thanh toán × borough × tháng. Rate code × nhóm khách, lọc theo quãng đường. K12 và K11 theo rate code, kèm cỡ mẫu K13 |
 | Top N tuyến | B07, K14 | Chọn N. Xếp hạng có đồng hạng, giữ cặp cùng zone, mã 264/265 |
 | Biến động hai kỳ | A02, A03 | Chọn kỳ gốc và kỳ phân tích. K19, K20. Phân rã do số chuyến / do bình quân. Thành phần tiền K15, K16. Phân rã cơ cấu / trong nhóm theo 4 chiều |
+| Chi tiết khu vực | Bổ trợ B02, B04, B06, B07 | Trang drill-through của một zone đón: thẻ K01, K07 – K10, K12, K22; doanh thu theo tháng, thanh toán, khu vực trả, lượt đón và trả theo giờ, nhóm quãng đường. Mở bằng chuột phải vào zone › Drill through, hoặc nút Xem chi tiết khu vực |
 
-Trạng thái kho hiện tại: đã nạp **18 tháng (2023-01 → 2024-06)**. Lần chạy kế tiếp sẽ nạp tháng 2024-07 (LSET của `fact_trip` = 2024-07-01).
-
-Kết quả đối soát 18 tháng (cả 18 lần chạy `stage_to_dds` đều đạt 22/22 kiểm tra và 27/27 dbt test), so với số DuckDB tính trên tệp PARQUET:
+Kết quả đối soát 24 tháng, so với số DuckDB tính trực tiếp trên tệp PARQUET:
 
 | Chỉ số | Giá trị (khớp DuckDB) |
 |---|---|
-| Số dòng đọc / bị loại (R01) | 58.642.319 / 111 |
-| Số dòng FACT_TRIP | 58.642.208 |
-| K01 – số chuyến | 58.642.195 |
-| K06 – lượt trả hợp lệ | 58.639.433 |
-| K07 – tổng doanh thu | 1.648.208.241,93 USD |
+| Số dòng đọc / bị loại (R01) | 79.479.946 / 131 |
+| Số dòng FACT_TRIP | 79.479.815 |
+| K01 – số chuyến | 79.479.802 |
+| K06 – lượt trả hợp lệ | 79.475.154 |
+| K07 – tổng doanh thu | 2.236.246.228,48 USD |
 | Tổng lượt đón / lượt trả của FACT_ZONE_HOURLY | bằng K01 / K06 |
 
-Báo cáo tổng hợp toàn đồ án (khảo sát, thiết kế, ETL, Power BI): `Report_03.pdf`. File Power BI kèm sẵn dữ liệu: `powerbi/Taxi_Nhom03.pbix`.
-
+K01, K06 và K07 trên Power BI (sau khi Refresh 24 tháng) cũng bằng các số trên.
