@@ -28,7 +28,7 @@ data/raw/ ──Mage.ai──▶ Taxi_Stage ──dbt──▶ Taxi_DDS (Galaxy:
 | Stage | `Taxi_Stage` | `stg_trip` chỉ giữ một tệp tháng; `stg_zone`, `stg_zone_boundary` nạp lại toàn bộ mỗi lần chạy |
 | DDS | `Taxi_DDS.dbo` | Lược đồ chòm sao: 2 bảng Fact, 8 bảng chiều |
 | Phân tích | `Taxi_DDS.bi` | View tổng hợp sẵn cho Power BI |
-| Trình bày | `powerbi/` | Mô hình ngữ nghĩa (94 measure) và 6 trang báo cáo |
+| Trình bày | `powerbi/` | Mô hình ngữ nghĩa (94 measure) và 8 trang báo cáo |
 | Hỗ trợ | `Taxi_DDS.meta` | LSET/CET, 14 quy tắc chất lượng dữ liệu, nhật ký chạy, đối soát |
 
 ## Cấu trúc thư mục
@@ -43,7 +43,7 @@ data/raw/ ──Mage.ai──▶ Taxi_Stage ──dbt──▶ Taxi_DDS (Galaxy:
 | `sql/09_xoa_kho_nap_lai.sql` | Xóa kho và nhật ký để nạp lại từ đầu (giữ danh mục metadata) |
 | `mage_taxi/` | Project Mage.ai: pipeline `source_to_stage`, `stage_to_dds` |
 | `dbt_taxi/` | Project dbt: data firewall, 8 bảng chiều, 2 bảng Fact, snapshot SCD2, test |
-| `powerbi/` | Báo cáo Power BI `Taxi_Nhom03.pbix` (6 trang, đã kèm dữ liệu 24 tháng) |
+| `powerbi/` | Báo cáo Power BI `Taxi_Nhom03.pbix` (8 trang, đã kèm dữ liệu 24 tháng); `build_zone_map.py` tạo tệp bản đồ `taxi_zones_topo.json` |
 | `Report_03.pdf` | Báo cáo tổng hợp toàn đồ án |
 | `tai_lieu/` | Hình kiến trúc tổng thể |
 | `data/raw/` | Thư mục trống: đặt các tệp dữ liệu tải về vào đây (xem `data/raw/DAT_DU_LIEU_O_DAY.txt`) |
@@ -154,7 +154,9 @@ Thiết kế:
 - **Mỗi trang chỉ dùng một nguồn số liệu**, để mọi bộ lọc trên trang đều tác động đúng.
   Trang 2 dùng `fact_zone_hourly`: lượt đón theo nơi và giờ đón, lượt trả theo nơi và giờ trả. Các trang 1, 3, 4, 5 dùng bảng theo tháng.
   Ngoại lệ: biểu đồ theo ngày ở trang 1 lấy từ `fact_zone_hourly`; trang 6 dùng cả ba bảng, lọc chung theo khu vực đón và tháng.
-- Phần chưa đủ: A05a chưa có bản đồ, vì `stg_zone_boundary` chỉ có thuộc tính, không có hình học (trang 2 có K18 – mức bao phủ bản đồ). B02 chưa có biểu đồ tổng doanh thu theo giờ.
+  Trang 7 và 8 cũng dùng `fact_zone_hourly`; trang 8 tính doanh thu theo giờ đón và nơi đón.
+- **Bản đồ (A05a)** dùng Shape map với tệp `powerbi/taxi_zones_topo.json` (263 khu vực), do `powerbi/build_zone_map.py` tạo từ `data/raw/taxi_zones.zip`. Tệp đã nhúng sẵn trong báo cáo. Mã 264, 265 không có ranh giới nên được đếm riêng ở thẻ K17.
+- Tám trang đáp ứng đủ 13 yêu cầu (B01 – B08, A01 – A04, A05a, A05b). Giới hạn: doanh thu theo giờ không tách được theo vendor, vì `fact_zone_hourly` không có chiều vendor.
 
 | Trang | Yêu cầu | Nội dung |
 |---|---|---|
@@ -164,6 +166,8 @@ Thiết kế:
 | Top N tuyến | B07, K14 | Chọn N. Xếp hạng có đồng hạng, giữ cặp cùng zone, mã 264/265 |
 | Biến động hai kỳ | A02, A03 | Chọn kỳ gốc và kỳ phân tích. K19, K20. Phân rã do số chuyến / do bình quân. Thành phần tiền K15, K16. Phân rã cơ cấu / trong nhóm theo 4 chiều |
 | Chi tiết khu vực | Bổ trợ B02, B04, B06, B07 | Trang drill-through của một zone đón: thẻ K01, K07 – K10, K12, K22; doanh thu theo tháng, thanh toán, khu vực trả, lượt đón và trả theo giờ, nhóm quãng đường. Mở bằng chuột phải vào zone › Drill through, hoặc nút Xem chi tiết khu vực |
+| Bản đồ lượt đón, lượt trả | A05a | Hai bản đồ theo ranh giới taxi zone: lượt đón theo nơi đón, lượt trả theo nơi trả. Thẻ K05, K06, K17, K18. Lọc theo tháng, borough, loại ngày, thứ |
+| Doanh thu theo giờ | B02 | Tổng doanh thu theo 24 khung giờ (Hour of Day) và bảng doanh thu theo ngày × giờ (Date and Hour) |
 
 Kết quả đối soát 24 tháng, so với số DuckDB tính trực tiếp trên tệp PARQUET:
 
